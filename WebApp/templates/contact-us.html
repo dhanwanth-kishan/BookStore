@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+
+<head>
+	<title>BookSaw</title>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="format-detection" content="telephone=no">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="author" content="">
+	<meta name="keywords" content="">
+	<meta name="description" content="">
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+		integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+
+	<link rel="stylesheet" type="text/css" href="{% static 'css/normalize.css' %}">
+	<link rel="stylesheet" type="text/css" href="{% static 'icomoon/icomoon.css' %}">
+	<link rel="stylesheet" type="text/css" href="{% static 'css/vendor.css' %}">
+	<link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#header" tabindex="0">
+
+	
+    <head>
+        <title>Contact</title>
+    </head>
+    <body>
+		
+		<header id="header">
+			<div class="container-fluid">
+				<div class="row">
+
+					<div class="col-md-2">
+						<div class="main-logo">
+							<a href="{%url 'home_page'%}"><img src="{% static 'images/main-logo.png' %}" alt="logo"></a>
+						</div>
+
+					</div>
+
+					<div class="col-md-10">
+
+						<nav id="navbar">
+							<div class="main-menu stellarnav">
+								<ul class="menu-list">
+									<li class="menu-item"><a href="{%url 'home_page'%}">Home</a></li>
+									{%if request.session.username%}
+									<li class="menu-item "><a href="{%url 'cart'%}">Cart</a></li>
+									{%endif%}
+									<li class="menu-item has-sub">
+										<a href="" class="nav-link">All Categories</a>
+
+										<ul>
+											{%for i in category%}
+												<li class=""><a href="{%url 'filtered_products' cat_name=i.Category_Name %}">{{i.Category_Name}}</a></li>
+												{%endfor%}
+											</ul>
+									</li>
+									<li class="menu-item"><a href="{%url 'all_products'%}" class="nav-link">All Products</a></li>
+									<li class="menu-item active"><a href="{%url 'contact_us'%}" class="nav-link">Contact</a></li>
+									{%if request.session.username %}
+									<li class="menu-item"><a href="#" class="nav-link">Hello {{request.session.username}}</a>
+                                    <ul>
+											<li><a href="index.html">Profile</a></li>
+											<li><a href="{%url 'logout_fn'%}">Log Out</a></li>
+									</ul>
+
+
+									{%else%}
+									<li class="menu-item"><a href="#" class="nav-link">Hello </a>
+                                    <ul>
+											<li><a href="{%url 'signin_signout'%}">Register/Login</a></li>
+									</ul>
+									{%endif%}
+
+								</ul>
+
+								<div class="hamburger">
+									<span class="bar"></span>
+									<span class="bar"></span>
+									<span class="bar"></span>
+								</div>
+
+							</div>
+						</nav>
+
+					</div>
+
+				</div>
+			</div>
+		</header>
+
+        <section id="subscribe">
+		<div class="container">
+			<div class="row justify-content-center">
+
+				<div class="col-md-8">
+					<div class="row">
+
+						<div class="col-md-6">
+
+							<div class="title-element">
+								<h2 class="section-title divider">Get in touch with us through Email</h2>
+							</div>
+
+						</div>
+						<div class="col-md-6">
+
+							<div class="subscribe-content" data-aos="fade-up">
+								<p>Sed eu feugiat amet, libero ipsum enim pharetra hac dolor sit amet, consectetur. Elit
+									adipiscing enim pharetra hac.</p>
+								<form id="form">
+									<input type="text" name="email" placeholder="Enter your email addresss here">
+									<button class="btn-subscribe">
+										<span>send</span>
+										<i class="icon icon-send"></i>
+									</button>
+								</form>
+							</div>
+
+						</div>
+
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</section>
+     <script src="{% static 'js/jquery-1.11.0.min.js' %}"></script>
+	<script src="{'https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+		crossorigin="anonymous"></script>
+	<script src="{% static 'js/plugins.js' %}"></script>
+	<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

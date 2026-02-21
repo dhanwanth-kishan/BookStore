@@ -1,0 +1,66 @@
+
+{%extends "dashboard.html"%}
+{%block content%}
+<html>
+    <head>
+
+    </head>
+    <body>
+<div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Add Product</h4>
+                    <form class="forms-sample" method="post" action="{%url 'save_product'%}" enctype="multipart/form-data">
+                     {%csrf_token%}
+                        <div class="form-group mt-2">
+                      <label for="exampleFormControlSelect2">Category</label>
+                      <select class="form-control" name="category_name" >
+                        <option>Select a Category</option>
+                        {%for i in categories%}
+                        <option>{{i.Category_Name}}</option>
+                        {%endfor%}
+                      </select>
+                    </div>
+                     <div class="form-group">
+                       <label for="exampleInputEmail3">Product Name</label>
+                       <input type="text" class="form-control" name="product_name" placeholder="Product name">
+                      </div>
+                      <div class="form-group">
+                      
+                        <label for="exampleInputEmail3">Author</label>
+                        <input type="text" class="form-control" name="brand" placeholder="Author">
+                      </div>
+                      <div class="form-group">
+                      
+                        <label for="exampleInputEmail3">Price</label>
+                        <input type="text" class="form-control" name="price" placeholder="Price">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputEmail3">Short Description</label>
+                        <textarea  class="form-control" name="short_description" placeholder="Short_Description"></textarea>
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputEmail3">Detailed Description</label>
+                        <textarea  class="form-control" name="detailed_description" placeholder="Detailed_Description"></textarea>
+                      </div>
+                      
+                      <div class="form-group">
+                        <label>Product Image 1</label>
+                        <input type="file" name="product_image1" class="form-control">
+                      </div>
+                      <div class="form-group">
+                        <labe>Product Image 2</labe>
+                        <input type="file" name="product_image2" class="form-control">
+                      </div>
+                      <div class="form-group">
+                        <label>Product Image 3</label>
+                        <input type="file" name="product_image3" class="form-control">
+                      </div>
+                     
+                      <button type="submit" class="btn btn-success mr-2">Submit</button>
+                      <button class="btn btn-light">Cancel</button>
+                    </form>
+                  </div>
+                
+    </body>
+</html>
+{%endblock%}

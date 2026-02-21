@@ -1,0 +1,38 @@
+
+{%extends "dashboard.html"%}
+{%block content%}
+<html>
+    <head>
+
+    </head>
+    <body>
+<div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Add Category</h4>
+                    <form class="forms-sample" method="post" action="{%url 'update_category' category_id=category.id%}"  enctype="multipart/form-data">
+                     {%csrf_token%}
+                        <div class="form-group">
+                        <label for="exampleInputName1">Category Name</label>
+                        <input type="text" class="form-control" name="category_name" value="{{category.Category_Name}}">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputEmail3">Category Description</label>
+                        <textarea type="email" class="form-control" name="category_description">{{category.Category_Description}}</textarea>
+                      </div>
+                      
+                      <div class="form-group">
+                        <label>Category Image</label>
+                        <img src="{{category.Category_Image.url}}" width="100px" height="100px">
+                        <input type="file" name="category_image" class="form-control">
+                       
+                       
+                      </div>
+                     
+                      <button type="submit" class="btn btn-success mr-2">Submit</button>
+                      <button class="btn btn-light">Cancel</button>
+                    </form>
+                  </div>
+                </div>
+    </body>
+</html>
+{%endblock%}
